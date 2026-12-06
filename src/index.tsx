@@ -3680,7 +3680,8 @@ app.notFound((c) => {
       title: '404 - 페이지를 찾을 수 없습니다 | 강남치과의원',
       description: '요청하신 페이지를 찾을 수 없습니다.',
       url: '/404',
-      robots: 'noindex, nofollow'
+      robots: 'noindex, nofollow',
+      noTracking: c.req.path === '/admin' || c.req.path.startsWith('/admin/')
     }
   ), 404)
 })

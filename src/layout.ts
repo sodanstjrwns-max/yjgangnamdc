@@ -38,6 +38,8 @@ interface LayoutOptions {
   immersive?: boolean
   // SEO: BreadcrumbList 직접 지정 (없으면 URL 경로로 자동 생성). @id = {url}#breadcrumb
   breadcrumbItems?: { name: string; url: string }[]
+  // 관리자 화면 등: Microsoft Clarity(화면 녹화)를 넣지 않음 (2026-12-06, 상담 내역 녹화 방지). /admin·/admin/* 경로는 자동으로 제외
+  noTracking?: boolean
 }
 
 export const SITE_URL = 'https://kndent.kr'
@@ -615,6 +617,7 @@ export function layout(content: string, opts: LayoutOptions): string {
   // 블로그 대표 이미지(/api/images/*)처럼 크기를 모르는 og 는 1200×630 으로 잘못 신고하지 않는다 (2026-10-14)
   const ogDims = ogImageWidth && ogImageHeight ? { w: ogImageWidth, h: ogImageHeight } : pageOgImage === DEFAULT_OG_IMAGE ? { w: 1200, h: 630 } : null
   const robotsContent = robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+  const trackClarity = !opts.noTracking && pagePath !== '/admin' && !pagePath.startsWith('/admin/')
 
   // Speakable Schema (AEO 음성 검색 최적화)
   const speakableSchema = speakableSelectors && speakableSelectors.length > 0 ? {
@@ -733,7 +736,7 @@ export function layout(content: string, opts: LayoutOptions): string {
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.google-analytics.com">
-  <link rel="dns-prefetch" href="https://www.clarity.ms">
+${trackClarity ? `  <link rel="dns-prefetch" href="https://www.clarity.ms">` : ''}
 
   <!-- Preconnect for critical third-party origins (Core Web Vitals) -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
@@ -759,7 +762,7 @@ export function layout(content: string, opts: LayoutOptions): string {
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet"></noscript>
 
-  <!-- Microsoft Clarity (행동 분석) — 태그 주입은 window load 뒤로 미룬다.
+${trackClarity ? `  <!-- Microsoft Clarity (행동 분석) — 태그 주입은 window load 뒤로 미룬다.
        Clarity 가 스타일시트 적용 전에 실행되면 스타일 없는 문서의 레이아웃을 계산하게 만들어,
        그려지지도 않은 화면과의 차이가 CLS 1.0 으로 기록된다(2026-11-05 라이브 측정, Clarity 만 차단하면 0). 큐 함수는 즉시 만든다. -->
   <script type="text/javascript">
@@ -769,6 +772,7 @@ export function layout(content: string, opts: LayoutOptions): string {
       if(l.readyState==='complete')go();else c.addEventListener('load',go);
     })(window, document, "clarity", "script", "yc82mxyj7e");
   </script>
+` : ''}
 
   <!-- Structured Data (SEO/AEO) -->
   ${schemasHtml}
