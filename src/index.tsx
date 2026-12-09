@@ -33,6 +33,7 @@ import { layout, OG_IMAGE_PNG, TAILWIND_CSS_HREF } from './layout'
 import { phraseBreaks } from './lib/phrase'
 import { llmsFactBlock, withFactBlock } from './lib/llms-facts'
 import { isGoogleCrawler, isGoogleHiddenPath, GOOGLE_HIDE_HEADER, GOOGLE_HIDE_VALUE } from './lib/google-hide'
+import { installGoogleSitemap } from './lib/google-sitemap'
 import { CONTENT_LASTMOD, DICT_ENRICHED_DATE, MEDICAL_LAST_REVIEWED, INDEXNOW_KEY, INDEXNOW_ENDPOINTS, INDEXNOW_DEFAULT_URLS, metaDescFrom, fitMetaDesc } from './seo'
 
 // 서버 측 content 자동 변환: plain text → HTML (저장 전 적용)
@@ -93,6 +94,9 @@ type Bindings = {
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
+
+// ===== 구글용 사이트맵 정리 (2026-12-09) — 구글 크롤러에는 가린 주소를 뺀 사이트맵, /sitemap-cleanup.xml 은 서치 콘솔 제출용. 설명은 lib/google-sitemap.ts =====
+installGoogleSitemap(app, { isCrawler: isGoogleCrawler, isHidden: isGoogleHiddenPath, hiddenSince: '2026-11-10' })
 
 // ===== 구글 전용 검색 제외 (2026-11-10, 맨 바깥 미들웨어 — 설명·되돌리는 방법은 src/lib/google-hide.ts) =====
 // 구글 크롤러 + 용어 사전 경로 + 200 HTML 응답일 때만 X-Robots-Tag: googlebot: noindex. 그 밖의 요청은 그대로 통과.
