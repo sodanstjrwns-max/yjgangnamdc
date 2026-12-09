@@ -454,7 +454,7 @@ ${regionNoteHtml}
 export function audienceIndexPage(): { html: string; title: string; description: string; keywords: string } {
   const cards = Object.values(audienceData).map(a => `
     <a href="/audience/${a.slug}" class="block bg-white rounded-xl p-6 shadow-lg border-2 border-purple-200 hover:border-purple-500 hover:shadow-xl transition group">
-      <h3 class="text-xl font-bold text-purple-800 mb-2 group-hover:text-purple-600">${a.ko}</h3>
+      <h2 class="h-plain text-xl font-bold text-purple-800 mb-2 group-hover:text-purple-600">${a.ko}</h2>
       <p class="text-sm text-gray-600">${a.searchKeywords.slice(0, 3).join(' · ')}</p>
     </a>
   `).join('')

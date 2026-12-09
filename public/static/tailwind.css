@@ -4191,6 +4191,13 @@ h1, h2 {
   letter-spacing: -.012em;
 }
 
+/* 제목 단계만 맞추려고 h3 → h2 로 올린 곳(목록 카드·안내 상자): 모양은 h3 때 그대로 — 글꼴·자간을 부모에게서 물려받는다 (2026-12-09 구조 정리) */
+
+h2.h-plain {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
 p, ul, ol, dl, figure {
   margin: 0;
 }

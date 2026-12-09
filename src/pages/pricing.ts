@@ -111,7 +111,7 @@ export function pricingPage(cats?: PriceCat[]): string {
         <div class="flex items-start gap-5 relative z-10">
           <div class="w-12 h-12 rounded-xl royal-grad flex items-center justify-center flex-shrink-0 royal-glow"><i class="fas fa-info text-white"></i></div>
           <div>
-            <h3 class="font-extrabold text-charcoal mb-3">비용 안내 사항</h3>
+            <h2 class="h-plain font-extrabold text-charcoal mb-3">비용 안내 사항</h2>
             <ul class="text-sm text-gray-500 space-y-1.5">
               <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-royal mt-2 flex-shrink-0"></span>아래 비용은 참고용이며, 환자분의 구강 상태에 따라 달라질 수 있습니다.</li>
               <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-royal mt-2 flex-shrink-0"></span>정확한 비용은 진단 후 상담 시 안내드립니다.</li>
@@ -161,7 +161,7 @@ export function pricingPage(cats?: PriceCat[]): string {
         <div class="flex items-start gap-5 relative z-10">
           <div class="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center flex-shrink-0 shadow-lg shadow-amber-500/20"><i class="fas fa-exclamation-triangle text-white"></i></div>
           <div>
-            <h3 class="font-extrabold text-charcoal mb-3">진료 관련 주의사항 (의료법 시행규칙 제46조)</h3>
+            <h2 class="h-plain font-extrabold text-charcoal mb-3">진료 관련 주의사항 (의료법 시행규칙 제46조)</h2>
             <ul class="text-sm text-gray-500 space-y-2">
               <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-amber-500 mt-2 flex-shrink-0"></span><strong>임플란트</strong>: 출혈, 감염, 신경 손상, 상악동 천공 등의 부작용이 발생할 수 있으며, 개인에 따라 골유합 실패 가능성이 있습니다.</li>
               <li class="flex items-start gap-2"><span class="w-1 h-1 rounded-full bg-amber-500 mt-2 flex-shrink-0"></span><strong>보철(크라운·라미네이트)</strong>: 치아 삭제가 필요하며, 시술 후 시린 증상, 보철물 탈락, 색상 변화 등이 발생할 수 있습니다.</li>

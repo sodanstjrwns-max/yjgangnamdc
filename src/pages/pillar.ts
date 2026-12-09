@@ -265,7 +265,10 @@ export function pillarPage(treatmentSlug: string): { html: string; title: string
 
   // SEO
   const title = config.longTitle
-  const description = config.metaDescription
+  // 검색 설명이 80자에 못 미치는 가이드는 그 가이드의 구성(절차 단계 수·질문 수)을 덧붙인다
+  const description = config.metaDescription.length >= 80
+    ? config.metaDescription
+    : `${config.metaDescription} ${treatment.koSlug} 진료 절차 ${config.procedure.length}단계와 자주 묻는 질문 ${config.faqs.length}개.`
   const keywords = [
     `${treatment.koSlug} 가이드`, `${treatment.koSlug} 비용`, `${treatment.koSlug} 가격`,
     `${treatment.koSlug} 추천`, `${treatment.koSlug} 잘하는곳`, `${treatment.koSlug} 후기`,
@@ -521,7 +524,7 @@ export function pillarIndexPage(): { html: string; title: string; description: s
     return `
       <a href="/guide/${slug}" class="bg-white rounded-xl p-6 shadow-lg border-2 border-emerald-200 hover:border-emerald-500 hover:shadow-xl transition group">
         <div class="text-2xl mb-3">📚</div>
-        <h3 class="text-xl font-bold text-emerald-800 mb-2 group-hover:text-emerald-600">${t.koSlug} 종합 가이드</h3>
+        <h2 class="h-plain text-xl font-bold text-emerald-800 mb-2 group-hover:text-emerald-600">${t.koSlug} 종합 가이드</h2>
         <p class="text-sm text-gray-600 leading-relaxed">${config.metaDescription.substring(0, 80)}...</p>
         <div class="mt-4 text-emerald-600 font-semibold text-sm group-hover:translate-x-1 transition">자세히 보기 →</div>
       </a>
@@ -549,7 +552,7 @@ export function pillarIndexPage(): { html: string; title: string; description: s
   return {
     html,
     title: '치과 진료 종합 가이드 | 영주 강남치과 PILLAR 가이드',
-    description: '영주 강남치과의 8대 핵심 진료 종합 가이드. 임플란트·교정·사랑니·보철·심미·뼈이식·충치·미백 비용/기간/관리법 총정리.',
+    description: '영주 강남치과의 8대 핵심 진료 종합 가이드. 임플란트·교정·사랑니·보철·심미·뼈이식·충치·미백 비용/기간/관리법 총정리. 가이드마다 단계별 진료 절차와 자주 묻는 질문을 함께 실었습니다.',
     keywords: '치과 진료 가이드, 임플란트 가이드, 교정 가이드, 사랑니 가이드, 영주 강남치과 가이드, 치과 비용, 치과 진료 절차'
   }
 }

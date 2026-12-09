@@ -263,19 +263,19 @@ export function doctorsPage(): string {
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
                 <div>
-                  <h4 class="font-bold text-charcoal mb-4 text-sm flex items-center gap-2">
+                  <h3 class="font-bold text-charcoal mb-4 text-sm flex items-center gap-2">
                     <div class="w-7 h-7 rounded-lg royal-grad flex items-center justify-center"><i class="fas fa-graduation-cap text-white text-[10px]"></i></div>
                     학력/자격
-                  </h4>
+                  </h3>
                   <ul class="space-y-2.5 text-sm text-gray-500">
                     ${doc.education.map(e => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 flex-shrink-0"></span>${e}</li>`).join('')}
                   </ul>
                 </div>
                 <div>
-                  <h4 class="font-bold text-charcoal mb-4 text-sm flex items-center gap-2">
+                  <h3 class="font-bold text-charcoal mb-4 text-sm flex items-center gap-2">
                     <div class="w-7 h-7 rounded-lg royal-grad flex items-center justify-center"><i class="fas fa-briefcase text-white text-[10px]"></i></div>
                     경력
-                  </h4>
+                  </h3>
                   <ul class="space-y-2.5 text-sm text-gray-500">
                     ${doc.career.map(c => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 flex-shrink-0"></span>${c}</li>`).join('')}
                   </ul>
@@ -362,19 +362,19 @@ export function doctorsPage(): string {
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 stagger-children">
         <div class="card-premium overflow-hidden stagger-item group">
           <div class="aspect-[4/3] overflow-hidden"><img src="/static/photos/KLnijX5L.webp" srcset="/static/photos/KLnijX5L-480.webp 480w, /static/photos/KLnijX5L.webp 1024w" sizes="(max-width: 768px) 50vw, 340px" alt="유리 파티션 개별 진료실" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy"></div>
-          <div class="p-4"><h4 class="font-extrabold text-charcoal text-sm">진료실</h4><p class="text-gray-400 text-xs mt-0.5">유리 파티션 개별 진료 공간</p></div>
+          <div class="p-4"><h3 class="font-extrabold text-charcoal text-sm">진료실</h3><p class="text-gray-400 text-xs mt-0.5">유리 파티션 개별 진료 공간</p></div>
         </div>
         <div class="card-premium overflow-hidden stagger-item group">
           <div class="aspect-[4/3] overflow-hidden"><img src="/static/photos/xfkmnFB6.webp" srcset="/static/photos/xfkmnFB6-480.webp 480w, /static/photos/xfkmnFB6.webp 1024w" sizes="(max-width: 768px) 50vw, 340px" alt="치과 유닛 체어 진료 장비" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy"></div>
-          <div class="p-4"><h4 class="font-extrabold text-charcoal text-sm">진료 장비</h4><p class="text-gray-400 text-xs mt-0.5">최신 치과 유닛 체어 시스템</p></div>
+          <div class="p-4"><h3 class="font-extrabold text-charcoal text-sm">진료 장비</h3><p class="text-gray-400 text-xs mt-0.5">최신 치과 유닛 체어 시스템</p></div>
         </div>
         <div class="card-premium overflow-hidden stagger-item group">
           <div class="aspect-[4/3] overflow-hidden"><img src="/static/photos/XLqoXGPt.webp" srcset="/static/photos/XLqoXGPt-480.webp 480w, /static/photos/XLqoXGPt.webp 1024w" sizes="(max-width: 768px) 50vw, 340px" alt="X-RAY 촬영실과 진료 복도" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy"></div>
-          <div class="p-4"><h4 class="font-extrabold text-charcoal text-sm">X-RAY · 복도</h4><p class="text-gray-400 text-xs mt-0.5">디지털 진료 시스템</p></div>
+          <div class="p-4"><h3 class="font-extrabold text-charcoal text-sm">X-RAY · 복도</h3><p class="text-gray-400 text-xs mt-0.5">디지털 진료 시스템</p></div>
         </div>
         <div class="card-premium overflow-hidden stagger-item group">
           <div class="aspect-[4/3] overflow-hidden"><img src="/static/photos/sOkojKif.webp" srcset="/static/photos/sOkojKif-480.webp 480w, /static/photos/sOkojKif.webp 1024w" sizes="(max-width: 768px) 50vw, 340px" alt="전문의 인증서가 걸린 상담실" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy"></div>
-          <div class="p-4"><h4 class="font-extrabold text-charcoal text-sm">상담실</h4><p class="text-gray-400 text-xs mt-0.5">전문의 1:1 상담 공간</p></div>
+          <div class="p-4"><h3 class="font-extrabold text-charcoal text-sm">상담실</h3><p class="text-gray-400 text-xs mt-0.5">전문의 1:1 상담 공간</p></div>
         </div>
       </div>
     </div>
@@ -408,7 +408,9 @@ export function doctorProfilePage(slug: string): { html: string; title: string; 
   const doc = doctors.find(d => d.slug === slug)
   if (!doc) return null
   return {
-    title: `${doc.h1} | 영주 강남치과의원`, description: doc.description,
+    title: `${doc.h1} | 영주 강남치과의원`,
+    // 검색 설명 80~150자: 기본 소개 + 그 의료진의 경력 두 가지(화면 '경력' 목록의 값)
+    description: `${doc.description} ${doc.career.slice(0, 2).join(', ')}.`,
     html: `
     <!-- Hero -->
     <section class="relative min-h-[55vh] flex items-end subpage-hero overflow-hidden">

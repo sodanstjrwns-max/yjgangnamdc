@@ -3094,7 +3094,7 @@ app.get('/all-pages', (c) => {
     }).join('')
     return `
       <div class="mb-4 p-3 bg-white rounded-lg border border-emerald-100">
-        <h4 class="font-bold text-emerald-800 mb-2">📍 ${area.name}</h4>
+        <h3 class="font-bold text-emerald-800 mb-2">📍 ${area.name}</h3>
         <div>${trs}</div>
       </div>
     `
@@ -3107,7 +3107,7 @@ app.get('/all-pages', (c) => {
     const is = intents.map(i => `<a href="/intent/yeongju/${t}/${i}" class="inline-block px-2 py-1 m-0.5 text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 rounded">영주 ${ti.koSlug} ${intentLabels[i]}</a>`).join('')
     return `
       <div class="mb-4 p-3 bg-white rounded-lg border border-purple-100">
-        <h4 class="font-bold text-purple-800 mb-2">🔍 ${ti.koSlug}</h4>
+        <h3 class="font-bold text-purple-800 mb-2">🔍 ${ti.koSlug}</h3>
         <div>${is}</div>
       </div>
     `
@@ -3320,7 +3320,7 @@ app.get('/notices', async (c) => {
 
   return c.html(layout(noticeListPage(notices), {
     title: '강남치과의원 공지사항 | 진료 안내 · 휴진 안내 · 새소식',
-    description: '강남치과의원 공지사항. 진료 안내, 휴진 안내, 장비 도입 소식, 이벤트 등 병원의 새로운 소식을 확인하세요.',
+    description: `강남치과의원 공지사항. 진료 안내, 휴진 안내, 장비 도입 소식, 이벤트 등 병원의 새로운 소식을 확인하세요.${notices[0]?.title ? ` 최근 공지: ${String(notices[0].title).replace(/\s+/g, ' ').trim().slice(0, 50)}.` : ' 영주 강남치과의원 홈페이지 공지 게시판입니다.'}`,
     url: '/notices',
     keywords: '영주 강남치과 공지, 강남치과의원 안내, 영주 치과 공지사항, 휴진 안내',
     speakableSelectors: ['[data-speakable]', 'h1'],

@@ -1,6 +1,18 @@
 // ===== 공지사항 페이지 =====
 
 // plain text → HTML 자동 변환
+// 본문에 h2 없이 h3 만 쓴 공지는 h1 → h3 로 단계가 건너뛴다. 그런 글만 h3 를 h2 로 올리고 모양은 h3 그대로 둔다(.nc-h3). DB 원문은 그대로.
+function promoteBodyHeadings(html: string): string {
+  if (!html || /<h2[\s>]/i.test(html) || !/<h3[\s>]/i.test(html)) return html;
+  return html
+    .replace(/<h3(\s[^>]*)?>/gi, (_m: string, attrs?: string) => {
+      const a = attrs || '';
+      if (/\sclass\s*=\s*"/i.test(a)) return `<h2${a.replace(/(\sclass\s*=\s*")/i, '$1nc-h3 ')}>`;
+      return `<h2 class="nc-h3"${a}>`;
+    })
+    .replace(/<\/h3>/gi, '</h2>');
+}
+
 function formatContent(content: string): string {
   if (!content) return '';
   if (/<(?:p|h[1-6]|div|ul|ol|li|blockquote|table|section|article|thead|tbody|tr|td|th)[\/\s>]/i.test(content)) {
@@ -205,7 +217,7 @@ export function noticeDetailPage(notice: any): { html: string; title: string; de
       </div>
 
       <div class="notice-content" data-speakable="true">
-        ${formatContent(notice.content)}
+        ${promoteBodyHeadings(formatContent(notice.content))}
       </div>
 
       <!-- Navigation -->
@@ -232,6 +244,7 @@ export function noticeDetailPage(notice: any): { html: string; title: string; de
   <style>
     .notice-content h2 { font-size: 1.5rem; font-weight: 800; color: #15191C; margin: 2.5rem 0 1rem; line-height: 1.3; }
     .notice-content h3 { font-size: 1.25rem; font-weight: 700; color: #15191C; margin: 2rem 0 0.8rem; }
+    .notice-content h2.nc-h3 { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 0.8rem; line-height: inherit; font-family: inherit; letter-spacing: inherit; }
     .notice-content p { color: #6B7280; font-size: 1rem; line-height: 1.9; margin-bottom: 1.5rem; }
     .notice-content strong { color: #15191C; font-weight: 700; }
     .notice-content ul, .notice-content ol { color: #6B7280; padding-left: 1.5rem; margin-bottom: 1.5rem; }

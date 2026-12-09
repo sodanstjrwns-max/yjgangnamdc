@@ -237,7 +237,7 @@ export function faqPage(selectedCategory?: string): { html: string; title: strin
     ? `${catName} FAQ – 자주 묻는 질문 | 강남치과의원`
     : '자주 묻는 질문 (FAQ) | 영주 강남치과의원'
   const description = selectedCategory
-    ? `강남치과의원 ${catName} 관련 자주 묻는 질문과 상세 답변. 구강외과 전문의 2인이 직접 답변합니다.`
+    ? `강남치과의원 ${catName} 관련 자주 묻는 질문과 상세 답변 ${filteredFAQs.length}개. 구강외과 전문의 2인이 직접 답변합니다.${filteredFAQs[0] ? ` 예: ${filteredFAQs[0].q}` : ''}`
     : '강남치과의원 전체 진료에 대한 자주 묻는 질문과 상세 답변 170개. 임플란트, 디지털보철, 인비절라인, 사랑니, 잇몸치료, 미백, 비용 등 상세 FAQ.'
 
   // 스키마: FAQPage (Google FAQ Rich Snippet) + Speakable (AEO)
